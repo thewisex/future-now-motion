@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FUTURE//NOW</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:Inter,system-ui,sans-serif;
+    background:#05070d;color:#f2f6ff;
+    min-height:100vh;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .top{display:flex;justify-content:space-between;padding:22px 40px;font-size:14px;letter-spacing:.18em}
+  .top .brand{color:#5fe1ff;font-weight:700}
+  .top .clock{color:#7d8ba3}
+
+  .split{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0 40px;min-height:0}
+  .side{
+    border-radius:20px;padding:36px;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;text-align:center;
+    position:relative;overflow:hidden;
+    animation:breathe 6s ease-in-out infinite;
+  }
+  .left{background:radial-gradient(ellipse at center,#2a0d18 0%,#110810 70%);border:1px solid #3b1a28}
+  .right{background:radial-gradient(ellipse at center,#062a1f 0%,#041210 70%);border:1px solid #16483a;animation-delay:-3s}
+  @keyframes breathe{0%,100%{opacity:.92}50%{opacity:1}}
+
+  .label{font-size:12px;letter-spacing:.28em;font-weight:700;margin-bottom:24px}
+  .left .label{color:#ff3d63}
+  .right .label{color:#2ff0a0}
+
+  .big{font-size:clamp(32px,5vw,64px);font-weight:900;letter-spacing:-.02em;line-height:1}
+  .left .big{color:#ffe5eb;text-shadow:0 0 40px rgba(255,61,99,.35)}
+  .right .big{color:#e4fff4;text-shadow:0 0 40px rgba(47,240,160,.35)}
+
+  .mid{font-size:clamp(18px,2.4vw,32px);font-weight:700;margin-top:14px}
+  .left .mid{color:#ff3d63}
+  .right .mid{color:#2ff0a0}
+
+  .small{font-size:14px;margin-top:14px;letter-spacing:.1em;opacity:.55}
+
+  .bar{width:100%;height:10px;border-radius:6px;background:#1a1218;margin-top:40px;overflow:hidden}
+  .right .bar{background:#0f241d}
+  .fill{height:100%;border-radius:6px;animation:fill 4s ease-in-out infinite alternate}
+  .left .fill{background:linear-gradient(90deg,#ff3d63,#a0182d);width:42%}
+  .right .fill{background:linear-gradient(90deg,#2ff0a0,#0fb87a);width:78%;animation-delay:-2s}
+  @keyframes fill{0%{width:35%}100%{width:85%}}
+
+  .quote{
+    margin:20px 40px 0;padding:16px 24px;border-radius:12px;
+    background:linear-gradient(90deg,#0f1a2c,#132033);
+    border:1px solid rgba(255,209,102,.3);
+    text-align:center;font-size:15px;color:#ffd166;font-weight:500;
+    transition:opacity .6s;
+  }
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:20px 40px}
+  .stat{background:#0c1522;border:1px solid #1f2c42;border-radius:14px;padding:18px;text-align:center;position:relative;overflow:hidden}
+  .stat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--c)}
+  .stat .t{font-size:10px;letter-spacing:.22em;color:#7d8ba3;font-weight:700}
+  .stat .v{font-size:20px;font-weight:900;color:var(--c);margin-top:8px;font-variant-numeric:tabular-nums}
+
+  .controls{display:flex;gap:12px;padding:0 40px 28px;align-items:center}
+  button{
+    font-family:inherit;cursor:pointer;border:none;border-radius:10px;
+    padding:14px 24px;font-size:14px;font-weight:700;letter-spacing:.06em;
+    transition:transform .15s, box-shadow .15s;
+  }
+  button:hover{transform:translateY(-2px)}
+  .primary{background:linear-gradient(135deg,#2ff0a0,#0fb87a);color:#04120f;box-shadow:0 8px 30px rgba(47,240,160,.35)}
+  .secondary{background:#132033;color:#5fe1ff;border:1px solid rgba(95,225,255,.35)}
+  .ghost{background:#132033;color:#f2f6ff;border:1px solid rgba(242,246,255,.25);margin-left:auto}
+  .hint{font-size:11px;color:#3f4a5f;margin-left:12px;letter-spacing:.08em}
+
+  /* Focus overlay */
+  .overlay{
+    position:fixed;inset:0;background:rgba(2,4,8,.96);z-index:100;
+    display:none;flex-direction:column;justify-content:center;align-items:center;
+    backdrop-filter:blur(8px);
+  }
+  .overlay.show{display:flex;animation:fadeIn .4s}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .overlay h2{color:#2ff0a0;font-size:22px;letter-spacing:.2em;font-weight:700;margin-bottom:40px}
+  .ring{
+    width:min(60vw,480px);height:min(60vw,480px);border-radius:50%;
+    border:8px solid #132033;position:relative;
+    display:flex;justify-content:center;align-items:center;
+    box-shadow:0 0 80px rgba(47,240,160,.25),inset 0 0 60px rgba(47,240,160,.08);
+  }
+  .ring::after{
+    content:'';position:absolute;inset:-8px;border-radius:50%;
+    border:8px solid transparent;border-top-color:#2ff0a0;
+    animation:spin 25s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .ring .time{font-size:clamp(48px,10vw,120px);font-weight:900;color:#f2f6ff;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+  .overlay p{margin-top:36px;color:#7d8ba3;font-size:14px;letter-spacing:.1em}
+  .overlay .close{position:absolute;top:28px;right:40px;background:none;color:#7d8ba3;font-size:13px;letter-spacing:.2em}
+
+  /* Confetti */
+  .confetti{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:101;animation:fall 2.5s ease-in forwards}
+  @keyframes fall{to{transform:translateY(100vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand">FUTURE // NOW</div>
+  <div class="clock" id="clock">—</div>
+</div>
+
+<div class="split">
+  <div class="side left">
+    <div class="label">THE COST OF DELAY</div>
+    <div class="big">SAME DAY.</div>
+    <div class="mid">SAME CHOICE.</div>
+    <div class="small">MORE REGRET.</div>
+    <div class="bar"><div class="fill"></div></div>
+  </div>
+  <div class="side right">
+    <div class="label">THE POWER OF DAILY ACTION</div>
+    <div class="big">SAME DAY.</div>
+    <div class="mid">BETTER CHOICE.</div>
+    <div class="small">MORE OPTIONS.</div>
+    <div class="bar"><div class="fill"></div></div>
+  </div>
+</div>
+
+<div class="quote" id="quote">Loading…</div>
+
+<div class="stats">
+  <div class="stat" style="--c:#5fe1ff"><div class="t">COUNTDOWN</div><div class="v" id="cd">—</div></div>
+  <div class="stat" style="--c:#2ff0a0"><div class="t">MISSION TODAY</div><div class="v" style="font-size:14px">8H · PYQ · REVISION</div></div>
+  <div class="stat" style="--c:#ffd166"><div class="t">STREAK</div><div class="v" id="streak">START</div></div>
+  <div class="stat" style="--c:#a78bfa"><div class="t">TOTAL FOCUS</div><div class="v" id="total">0H 00M</div></div>
+</div>
+
+<div class="controls">
+  <button class="primary" onclick="startFocus()">⚡ I'M IN — 25 MIN</button>
+  <button class="secondary" onclick="nextQuote()">↻ NEW QUOTE</button>
+  <button class="ghost" onclick="setTarget()">⚙ TARGET DATE</button>
+  <span class="hint">Space = focus</span>
+</div>
+
+<div class="overlay" id="overlay">
+  <button class="close" onclick="closeFocus()">ESC · CLOSE</button>
+  <h2>ONE THING. 25 MINUTES.</h2>
+  <div class="ring"><div class="time" id="timer">25:00</div></div>
+  <p id="focusNote">Press START to begin — phone away, no tabs.</p>
+</div>
+
+<script>
+// ---- state ----
+let state = JSON.parse(localStorage.getItem('futureNow') || 'null') || {
+  target: '2027-02-06', quote: 0, streak: 0, lastDay: '', totalMin: 0
+};
+const save = () => localStorage.setItem('futureNow', JSON.stringify(state));
+
+const QUOTES = [
+  ['Aaj ka discipline, kal ki aazadi.', 'ONE DAY AT A TIME'],
+  ['Motivation fades. Systems stay.', 'SHOW UP AGAIN'],
+  ['Aaj ka ek PYQ, kal ka aatmavishwas.', 'PRACTICE > EXCUSES'],
+  ['Thoda sahi, lekin roz.', 'CONSISTENCY WINS'],
+  ['GATE first. UPSC next. Keep moving.', 'THE MISSION'],
+  ['Nobody is coming to save you.', 'SAVE YOURSELF'],
+  ['Do it tired. Do it bored.', 'NO ZERO DAYS'],
+  ['Jis din man na kare, usi din shuru.', 'DO IT ANYWAY'],
+];
+
+// ---- clock ----
+setInterval(() => {
+  const n = new Date();
+  document.getElementById('clock').textContent =
+    n.toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short',year:'numeric'})
+    + '  ·  ' + n.toLocaleTimeString('en-IN',{hour12:true});
+}, 1000);
+
+// ---- countdown ----
+function tickCountdown() {
+  const target = new Date(state.target + 'T09:00:00');
+  const now = new Date();
+  let d = Math.floor((target - now) / 1000);
+  if (d <= 0) return document.getElementById('cd').textContent = 'NEXT CHAPTER';
+  const days = Math.floor(d / 86400); d %= 86400;
+  const h = Math.floor(d / 3600); d %= 3600;
+  const m = Math.floor(d / 60); const s = d % 60;
+  document.getElementById('cd').textContent =
+    `${days}D ${String(h).padStart(2,'0')}H ${String(m).padStart(2,'0')}M ${String(s).padStart(2,'0')}S`;
+}
+
+// ---- stats ----
+function refreshStats() {
+  const today = new Date().toISOString().slice(0,10);
+  const st = document.getElementById('streak');
+  if (state.lastDay === today) st.textContent = `🔥 ${state.streak} DAYS`;
+  else if (!state.streak) st.textContent = 'START TODAY';
+  else st.textContent = `KEEP ${state.streak} ALIVE`;
+  const h = Math.floor(state.totalMin / 60);
+  const m = state.totalMin % 60;
+  document.getElementById('total').textContent = `${h}H ${String(m).padStart(2,'0')}M`;
+}
+
+// ---- quote ----
+function showQuote() {
+  const q = QUOTES[state.quote];
+  document.getElementById('quote').textContent = `"${q[0]}"  —  ${q[1]}`;
+}
+function nextQuote() {
+  state.quote = (state.quote + 1 + Math.floor(Math.random()*3)) % QUOTES.length;
+  save(); showQuote();
+}
+setInterval(nextQuote, 20000);
+
+// ---- target date ----
+function setTarget() {
+  const v = prompt('Target date (YYYY-MM-DD):', state.target);
+  if (!v) return;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return alert('Use YYYY-MM-DD');
+  state.target = v; save(); tickCountdown();
+}
+
+// ---- focus timer ----
+let focusTimer = null;
+function startFocus() {
+  document.getElementById('overlay').classList.add('show');
+  let left = 1500;
+  const timerEl = document.getElementById('timer');
+  const noteEl = document.getElementById('focusNote');
+  noteEl.textContent = 'FOCUS ON. No phone. No tabs.';
+  clearInterval(focusTimer);
+  focusTimer = setInterval(() => {
+    left--;
+    const m = Math.floor(left / 60), s = left % 60;
+    timerEl.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if (left <= 0) {
+      clearInterval(focusTimer);
+      timerEl.textContent = 'DONE';
+      noteEl.textContent = 'Sprint complete. Take a break.';
+      logSession(25);
+      burstConfetti();
+    }
+  }, 1000);
+}
+function closeFocus() {
+  document.getElementById('overlay').classList.remove('show');
+  clearInterval(focusTimer);
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeFocus();
+  if (e.code === 'Space' && !document.getElementById('overlay').classList.contains('show')) {
+    e.preventDefault(); startFocus();
+  }
+});
+
+// ---- streak ----
+function logSession(min) {
+  const today = new Date().toISOString().slice(0,10);
+  if (state.lastDay !== today) {
+    if (state.lastDay) {
+      const diff = Math.floor((new Date(today) - new Date(state.lastDay)) / 86400000);
+      state.streak = diff === 1 ? state.streak + 1 : 1;
+    } else state.streak = 1;
+    state.lastDay = today;
+  }
+  state.totalMin += min;
+  save(); refreshStats();
+}
+
+// ---- confetti ----
+function burstConfetti() {
+  const colors = ['#2ff0a0','#5fe1ff','#ffd166','#a78bfa','#ff3d63'];
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.background = colors[i % colors.length];
+    c.style.left = (window.innerWidth / 2 + (Math.random()-0.5)*200) + 'px';
+    c.style.top = (window.innerHeight / 2) + 'px';
+    c.style.animationDelay = (Math.random()*0.4) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3000);
+  }
+}
+
+// ---- boot ----
+showQuote(); tickCountdown(); refreshStats();
+setInterval(tickCountdown, 1000);
+</script>
+</body>
+</html>
